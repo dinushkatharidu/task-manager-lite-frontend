@@ -1,0 +1,66 @@
+<div class="container">
+    <h2>Task Manager Lite</h2>
+
+    <div class="filters">
+        <input [(ngModel)]="q" placeholder="Search..." (keyup.enter)="load()" />
+        <select [(ngModel)]="statusFilter" (change)="load()">
+            <option value="">All</option>
+            <option *ngFor="let s of statuses" [value]="s">{{ s }}</option>
+        </select>
+        <button (click)="load()">Refresh</button>
+    </div>
+
+    <form (ngSubmit)="submit()" class="task-form">
+        <h3>{{ editing ? 'Edit Task' : 'New Task' }}</h3>
+        <input [(ngModel)]="form.title" name="title" placeholder="Title" required />
+        <textarea [(ngModel)]="form.description" name="description" placeholder="Description"></textarea>
+        <div class="row">
+            <label>Status:
+                <select [(ngModel)]="form.status" name="status">
+                    <option *ngFor="let s of statuses" [value]="s">{{ s }}</option>
+                </select>
+            </label>
+            <label>Due:
+                <input [(ngModel)]="form.dueDate" name="dueDate" type="date" />
+            </label>
+            <label>Priority:
+                <input [(ngModel)]="form.priority" name="priority" type="number" min="1" max="5" />
+            </label>
+        </div>
+        <div class="actions">
+            <button type="submit">{{ editing ? 'Update' : 'Add' }}</button>
+            <button type="button" (click)="resetForm()" *ngIf="editing">Cancel</button>
+        </div>
+    </form>
+
+    <table class="list">
+        <thead>
+            <tr>
+                <th>Title</th>
+                <th>Status</th>
+                <th>Due</th>
+                <th>Priority</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let t of tasks">
+                <td>
+                    <div class="title">{{ t.title }}</div>
+                    <div class="desc" *ngIf="t.description">{{ t.description }}</div>
+                </td>
+                <td>
+                    <select [ngModel]="t.status" (ngModelChange)="setStatus(t, $event)">
+                        <option *ngFor="let s of statuses" [value]="s">{{ s }}</option>
+                    </select>
+                </td>
+                <td>{{ t.dueDate || '-' }}</td>
+                <td>{{ t.priority || '-' }}</td>
+                <td>
+                    <button (click)="edit(t)">Edit</button>
+                    <button (click)="remove(t.id)">Delete</button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>

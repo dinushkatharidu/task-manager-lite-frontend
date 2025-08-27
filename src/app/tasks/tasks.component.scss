@@ -1,0 +1,51 @@
+.container {
+    max-width: 900px;
+    margin: 24px auto;
+    padding: 0 12px;
+}
+
+.filters {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.task-form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.row {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+}
+
+.actions {
+    display: flex;
+    gap: 8px;
+}
+
+.list {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.list th,
+.list td {
+    border-bottom: 1px solid #ddd;
+    padding: 8px;
+    vertical-align: top;
+}
+
+.title {
+    font-weight: 600;
+}
+
+.desc {
+    color: #555;
+    font-size: 0.9em;
+    margin-top: 4px;
+}
